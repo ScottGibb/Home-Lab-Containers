@@ -272,7 +272,7 @@ services:
     restart: always
 
   db:
-    image: "postgres:18"
+    image: "postgres:19"
     container_name: firefly_iii_db
     volumes:
       - /home/pi/docker-mounts/firefly-iii/postgresql/data:/var/lib/postgresql/data
