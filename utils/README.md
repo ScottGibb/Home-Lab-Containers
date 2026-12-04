@@ -7,3 +7,8 @@ The utils subfolder of this repository, is full of docker containers that are us
 ```bash
 docker compose up -d
 ```
+
+## OpenSpeedTest
+
+Open `http://<docker-host>:3002` to measure download and upload throughput between
+your browser and the Docker host.
