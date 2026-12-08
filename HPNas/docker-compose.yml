@@ -7,3 +7,31 @@ include:
   - ./Storage/docker-compose.yml
   - ./Misc/docker-compose.yml
   - ./NAS-Media/docker-compose.yml
+
+services:
+  scrutiny:
+    image: ghcr.io/analogj/scrutiny:v0.10.0-omnibus
+    container_name: scrutiny
+    profiles: [drive-health]
+    cap_add:
+      - SYS_RAWIO
+      # Required for SMART queries on the mapped NVMe controller.
+      - SYS_ADMIN
+    devices:
+      - /dev/sda:/dev/sda:r
+      - /dev/sdb:/dev/sdb:r
+      - /dev/sdc:/dev/sdc:r
+      - /dev/sdd:/dev/sdd:r
+      - /dev/sde:/dev/sde:r
+      - /dev/nvme0:/dev/nvme0:r
+    volumes:
+      - /run/udev:/run/udev:ro
+      - scrutiny-config:/opt/scrutiny/config
+      - scrutiny-influxdb:/opt/scrutiny/influxdb
+    ports:
+      - '0.0.0.0:3003:8080'
+    restart: unless-stopped
+
+volumes:
+  scrutiny-config:
+  scrutiny-influxdb:
