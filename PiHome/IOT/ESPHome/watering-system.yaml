@@ -213,12 +213,10 @@ sensor:
     unit_of_measurement: "%"
     timeout: 5m
     filters:
-      # Map your distances (in meters) to percentages:
-      # [Distance when Empty] -> 0%
-      # [Distance when Full]  -> 100%
+      # Map the ultrasonic distance from the sensor to the tank level.
       - calibrate_linear:
-          - 0.40 -> 0 # Replace 0.40 with your empty bucket distance in meters
-          - 0.05 -> 100 # Replace 0.05 with your full water surface distance in meters
+          - 0.369 -> 0 # Empty distance estimated from the previous 8.74% reading.
+          - 0.05 -> 100 # Full water surface distance in meters.
       - clamp:
           min_value: 0
           max_value: 100
