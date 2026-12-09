@@ -105,6 +105,7 @@ services:
     environment:
       - TZ=Europe/London
       - TSMT_PIN_NUMBER=13 # BOARD
+      - MQTT_HOST=192.168.0.68
     ports:
       - '0.0.0.0:60000:60000'
     restart: unless-stopped
