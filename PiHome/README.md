@@ -9,7 +9,6 @@ For the Home Pi, the following docker stacks are enabled:
 - networking
 - apps
 - security
-- finances (optional, commented out by default)
 
 ## Usage
 
