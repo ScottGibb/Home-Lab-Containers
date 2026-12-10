@@ -7,5 +7,3 @@ include:
   - ./Security/docker-compose.yml
   - ./IOT/docker-compose.yml
   - ./Apps/docker-compose.yml
-  # Uncomment the following line to include Finances services
-  # - ./Finances/docker-compose.yml
