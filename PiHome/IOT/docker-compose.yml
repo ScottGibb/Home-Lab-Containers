@@ -97,8 +97,8 @@ services:
     privileged: true
 
   socket-rf-transmitter:
-    build:
-      context: "./Smart-RF-Plug-Transmitter/socket_transmitter"
+    image: rf-transmitter:v1.0.0
+    pull_policy: never
     container_name: smart-rf-transmitter
     depends_on:
       - node-red
