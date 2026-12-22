@@ -10,7 +10,7 @@ services:
         source: /home/pi/docker-mounts/scratchmap
         target: /data
     environment:
-      DBLOCATION: "/data"
+      DBLOCATION: '/data'
     ports:
       - '0.0.0.0:3000:3000'
     restart: unless-stopped

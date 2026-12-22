@@ -106,31 +106,31 @@ globals:
   - id: g_soil_indoor_voltage
     type: float
     restore_value: false
-    initial_value: "0.0"
+    initial_value: '0.0'
   - id: g_living_room_light_voltage
     type: float
     restore_value: false
-    initial_value: "NAN"
+    initial_value: 'NAN'
   - id: g_light_balcony_voltage
     type: float
     restore_value: false
-    initial_value: "NAN"
+    initial_value: 'NAN'
   - id: g_soil_cap_0_voltage
     type: float
     restore_value: false
-    initial_value: "0.0"
+    initial_value: '0.0'
   - id: g_soil_cap_1_voltage
     type: float
     restore_value: false
-    initial_value: "0.0"
+    initial_value: '0.0'
   - id: g_soil_cap_2_voltage
     type: float
     restore_value: false
-    initial_value: "0.0"
+    initial_value: '0.0'
   - id: g_soil_cap_3_voltage
     type: float
     restore_value: false
-    initial_value: "0.0"
+    initial_value: '0.0'
 
 interval:
   - interval: 1s
@@ -211,7 +211,7 @@ sensor:
     name: Water Tank
     update_interval: 30s
     pulse_time: 10us
-    unit_of_measurement: "%"
+    unit_of_measurement: '%'
     timeout: 5m
     filters:
       # Map the ultrasonic distance from the sensor to the tank level.
@@ -274,7 +274,7 @@ sensor:
     name: Indoor Soil Moisture
     device_class: moisture
     state_class: measurement
-    unit_of_measurement: "%"
+    unit_of_measurement: '%'
     accuracy_decimals: 0
     update_interval: 30s
     lambda: return id(g_soil_indoor_voltage);
@@ -291,7 +291,7 @@ sensor:
     name: Capacitive Soil 0 # HA display: Strawberry Top Right (C0); retain name for entity identity.
     device_class: moisture
     state_class: measurement
-    unit_of_measurement: "%"
+    unit_of_measurement: '%'
     accuracy_decimals: 0
     update_interval: 30s
     lambda: return id(g_soil_cap_0_voltage);
@@ -309,7 +309,7 @@ sensor:
     name: Capacitive Soil 1 # HA display: Tomato (C1); retain name for entity identity.
     device_class: moisture
     state_class: measurement
-    unit_of_measurement: "%"
+    unit_of_measurement: '%'
     accuracy_decimals: 0
     update_interval: 30s
     lambda: return id(g_soil_cap_1_voltage);
@@ -327,7 +327,7 @@ sensor:
     name: Capacitive Soil 2 # HA display: Strawberry Top Left (C2); retain name for entity identity.
     device_class: moisture
     state_class: measurement
-    unit_of_measurement: "%"
+    unit_of_measurement: '%'
     accuracy_decimals: 0
     update_interval: 30s
     lambda: return id(g_soil_cap_2_voltage);
@@ -345,7 +345,7 @@ sensor:
     name: Capacitive Soil 3 # HA display: Strawberry Bottom Left (C3); retain name for entity identity.
     device_class: moisture
     state_class: measurement
-    unit_of_measurement: "%"
+    unit_of_measurement: '%'
     accuracy_decimals: 0
     update_interval: 30s
     lambda: return id(g_soil_cap_3_voltage);
@@ -362,7 +362,7 @@ sensor:
   - platform: template
     id: raw_voltage_soil_indoor
     name: Raw Voltage Soil Indoor
-    unit_of_measurement: "V"
+    unit_of_measurement: 'V'
     device_class: voltage
     state_class: measurement
     accuracy_decimals: 3
@@ -372,7 +372,7 @@ sensor:
   - platform: template
     id: raw_voltage_living_room_light
     name: Raw Voltage Light Indoor
-    unit_of_measurement: "V"
+    unit_of_measurement: 'V'
     device_class: voltage
     state_class: measurement
     accuracy_decimals: 3
@@ -382,7 +382,7 @@ sensor:
   - platform: template
     id: raw_voltage_light_balcony
     name: Raw Voltage Light Balcony
-    unit_of_measurement: "V"
+    unit_of_measurement: 'V'
     device_class: voltage
     state_class: measurement
     accuracy_decimals: 3
@@ -392,7 +392,7 @@ sensor:
   - platform: template
     id: raw_voltage_soil_cap_0
     name: Raw Voltage Capacitive Soil 0 # HA display: Strawberry Top Right Raw Voltage (C0).
-    unit_of_measurement: "V"
+    unit_of_measurement: 'V'
     device_class: voltage
     state_class: measurement
     accuracy_decimals: 3
@@ -402,7 +402,7 @@ sensor:
   - platform: template
     id: raw_voltage_soil_cap_1
     name: Raw Voltage Capacitive Soil 1 # HA display: Tomato Raw Voltage (C1).
-    unit_of_measurement: "V"
+    unit_of_measurement: 'V'
     device_class: voltage
     state_class: measurement
     accuracy_decimals: 3
@@ -412,7 +412,7 @@ sensor:
   - platform: template
     id: raw_voltage_soil_cap_2
     name: Raw Voltage Capacitive Soil 2 # HA display: Strawberry Top Left Raw Voltage (C2).
-    unit_of_measurement: "V"
+    unit_of_measurement: 'V'
     device_class: voltage
     state_class: measurement
     accuracy_decimals: 3
@@ -422,7 +422,7 @@ sensor:
   - platform: template
     id: raw_voltage_soil_cap_3
     name: Raw Voltage Capacitive Soil 3 # HA display: Strawberry Bottom Left Raw Voltage (C3).
-    unit_of_measurement: "V"
+    unit_of_measurement: 'V'
     device_class: voltage
     state_class: measurement
     accuracy_decimals: 3
