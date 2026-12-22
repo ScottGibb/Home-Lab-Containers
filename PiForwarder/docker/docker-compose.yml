@@ -1,3 +1,4 @@
+---
 name: pi-forwarder
 
 # The shared management stack used by the other Raspberry Pi deployments.

@@ -68,7 +68,8 @@ services:
         target: /data
 
   esphome:
-    image: ghcr.io/esphome/esphome
+    # Keep the existing channel until the deployed version is verified in #203.
+    image: ghcr.io/esphome/esphome # dclint disable-line service-image-require-explicit-tag
     container_name: esphome
     volumes:
       - type: bind
@@ -91,7 +92,7 @@ services:
       - MQTT_CLIENT_ID=presence-detector
       - ROOM=living-room
       - SENSOR_ID=1
-      - PIN=10 #GPIO10 / Physical Pin 19
+      - PIN=10 # GPIO10 / Physical Pin 19
       - RUST_LOG=info
     restart: unless-stopped
     privileged: true

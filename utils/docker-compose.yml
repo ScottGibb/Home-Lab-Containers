@@ -57,7 +57,8 @@ services:
     restart: unless-stopped
 
   openspeedtest:
-    image: openspeedtest/latest:latest
+    # Keep the existing channel until the deployed version is verified in #203.
+    image: openspeedtest/latest:latest # dclint disable-line service-image-require-explicit-tag
     container_name: openspeedtest
     ports:
       - '0.0.0.0:3002:3000'

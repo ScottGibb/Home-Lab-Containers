@@ -1,3 +1,4 @@
+---
 # base_detector.yaml
 esphome:
   name: ${device_name}
