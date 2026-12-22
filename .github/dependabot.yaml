@@ -28,6 +28,9 @@ updates:
       - 'HPNas/NAS-Media'
     schedule:
       interval: 'weekly'
+    ignore:
+      - dependency-name: 'rf-transmitter'
+      - dependency-name: 'presence_detector'
     commit-message:
       prefix: chore
       include: scope
