@@ -28,6 +28,13 @@ services:
     ports:
       - '0.0.0.0:80:80'
     restart: unless-stopped
+
+  openspeedtest:
+    image: openspeedtest/latest:latest # dclint disable-line service-image-require-explicit-tag
+    container_name: openspeedtest
+    ports:
+      - '0.0.0.0:3002:3000'
+    restart: unless-stopped
   Portainer:
     image: portainer/portainer-ce:2.38.0
     container_name: portainer
@@ -54,12 +61,4 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     ports:
       - '0.0.0.0:3001:3001'
-    restart: unless-stopped
-
-  openspeedtest:
-    # Keep the existing channel until the deployed version is verified in #203.
-    image: openspeedtest/latest:latest # dclint disable-line service-image-require-explicit-tag
-    container_name: openspeedtest
-    ports:
-      - '0.0.0.0:3002:3000'
     restart: unless-stopped
