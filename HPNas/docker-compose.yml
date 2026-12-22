@@ -12,8 +12,13 @@ services:
   scrutiny:
     image: ghcr.io/analogj/scrutiny:v0.10.0-omnibus
     container_name: scrutiny
-    profiles:
-      - drive-health
+    volumes:
+      - /run/udev:/run/udev:ro
+      - scrutiny-config:/opt/scrutiny/config
+      - scrutiny-influxdb:/opt/scrutiny/influxdb
+    ports:
+      - '0.0.0.0:3003:8080'
+    restart: unless-stopped
     cap_add:
       - SYS_RAWIO
       # Required for SMART queries on the mapped NVMe controller.
@@ -25,13 +30,8 @@ services:
       - /dev/sdd:/dev/sdd:r
       - /dev/sde:/dev/sde:r
       - /dev/nvme0:/dev/nvme0:r
-    volumes:
-      - /run/udev:/run/udev:ro
-      - scrutiny-config:/opt/scrutiny/config
-      - scrutiny-influxdb:/opt/scrutiny/influxdb
-    ports:
-      - '0.0.0.0:3003:8080'
-    restart: unless-stopped
+    profiles:
+      - drive-health
 
 volumes:
   scrutiny-config:

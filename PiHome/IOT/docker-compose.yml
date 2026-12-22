@@ -2,8 +2,19 @@
 name: iot
 
 services:
+  esphome:
+    image: ghcr.io/esphome/esphome # dclint disable-line service-image-require-explicit-tag -- Verify deployed version in #203.
+    container_name: esphome
+    volumes:
+      - type: bind
+        source: /home/pi/Home-Lab-Containers/PiHome/IOT/ESPHome
+        target: /config
+      - /etc/localtime:/etc/localtime:ro
+    network_mode: host
+    restart: unless-stopped
+    privileged: true # Required when flashing ESP devices over USB
   fan-controller-back-end:
-    build: "./Web-Based-Fan-Controller/BackEnd"
+    build: './Web-Based-Fan-Controller/BackEnd'
     container_name: Back-End
     depends_on:
       - node-red
@@ -15,7 +26,7 @@ services:
     privileged: true # Required for GPIO access
 
   fan-controller-front-end:
-    build: "./Web-Based-Fan-Controller/FrontEnd"
+    build: './Web-Based-Fan-Controller/FrontEnd'
     container_name: Front-End
     depends_on:
       - fan-controller-back-end
@@ -25,9 +36,9 @@ services:
     restart: unless-stopped
 
   led-strip-controller-cli:
-    build: "./LED-Strip-Controller-Software/Tui"
+    build: './LED-Strip-Controller-Software/Tui'
     container_name: LED-Strip-Controller-CLI
-    network_mode: "host"
+    network_mode: 'host'
     restart: unless-stopped
     privileged: true
     stdin_open: true # Keep stdin open
@@ -47,6 +58,10 @@ services:
   node-red:
     image: nodered/node-red:5.0.11-24
     container_name: Node-Red
+    volumes:
+      - type: bind
+        source: /home/pi/docker-mounts/node-red
+        target: /data
     # ports:
     #   - 1880:1880
     #   - 3456:3456
@@ -55,30 +70,13 @@ services:
       - NODE_RED_ENABLE_PROJECTS=true
     network_mode: host
     restart: unless-stopped
-    privileged: true
-    group_add:
-      - "20" # dialout on PiHome, required for /dev/ttyACM0
     devices:
-      - "/dev/ttyACM0:/dev/ttyACM0"
+      - '/dev/ttyACM0:/dev/ttyACM0'
+    group_add:
+      - '20' # dialout on PiHome, required for /dev/ttyACM0
+    privileged: true
     stdin_open: true
     tty: true
-    volumes:
-      - type: bind
-        source: /home/pi/docker-mounts/node-red
-        target: /data
-
-  esphome:
-    # Keep the existing channel until the deployed version is verified in #203.
-    image: ghcr.io/esphome/esphome # dclint disable-line service-image-require-explicit-tag
-    container_name: esphome
-    volumes:
-      - type: bind
-        source: /home/pi/Home-Lab-Containers/PiHome/IOT/ESPHome
-        target: /config
-      - /etc/localtime:/etc/localtime:ro
-    network_mode: host
-    restart: unless-stopped
-    privileged: true # Required when flashing ESP devices over USB
 
   # See README for more details - cant use submodule due to git layout so have to build outside and then run with this
   presence-detector:
@@ -99,7 +97,6 @@ services:
 
   socket-rf-transmitter:
     image: rf-transmitter:v1.0.0
-    pull_policy: never
     container_name: smart-rf-transmitter
     depends_on:
       - node-red
@@ -111,6 +108,7 @@ services:
       - '0.0.0.0:60000:60000'
     restart: unless-stopped
     privileged: true # Required for GPIO Access
+    pull_policy: never
     stdin_open: true
     tty: true
 

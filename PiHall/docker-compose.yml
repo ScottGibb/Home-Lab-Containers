@@ -7,6 +7,30 @@ include:
   - ./IOT/docker-compose.yml
 
 services:
+  cups:
+    build:
+      context: ./Cups_Dymo-450
+    container_name: dymo-cups
+    volumes:
+      - type: bind
+        source: /run/dbus/system_bus_socket
+        target: /run/dbus/system_bus_socket
+        read_only: true
+        bind:
+          create_host_path: false
+      - cups-spool:/var/spool/cups
+    environment:
+      DBUS_SYSTEM_BUS_ADDRESS: unix:path=/run/dbus/system_bus_socket
+      PRINTER_NAME: ${PRINTER_NAME:-dymo}
+      PRINTER_DESCRIPTION: ${PRINTER_DESCRIPTION:-DYMO LabelWriter 450}
+      PRINTER_MODEL: ${PRINTER_MODEL:-dymo:0/cups/model/lw450.ppd}
+      PRINTER_URI: ${PRINTER_URI:-}
+      DISCOVERY_INTERVAL_SECONDS: ${DISCOVERY_INTERVAL_SECONDS:-10}
+    ports:
+      - '0.0.0.0:631:631'
+    restart: unless-stopped
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
   pihole:
     image: pihole/pihole:2026.02.0
     container_name: pihole
@@ -19,7 +43,7 @@ services:
         source: /home/pi/Home-Lab-Containers/PiHall/config/dnsmasq.d
         target: /etc/dnsmasq.d
     environment:
-      TZ: "Europe/London"
+      TZ: 'Europe/London'
     # For DHCP it is recommended to remove these ports and instead add: network_mode: "host"
     ports:
       - '0.0.0.0:53:53/tcp'
@@ -42,38 +66,13 @@ services:
       - TS_STATE_DIR=/var/lib/tailscale
       - TS_USERSPACE=false
       - TS_DEBUG_FIREWALL_MODE=nftables
-    network_mode: "host"
+    network_mode: 'host'
     cap_add:
       - net_admin
       - sys_module
     devices:
       - /dev/net/tun:/dev/net/tun
     hostname: pihall-router
-
-  cups:
-    build:
-      context: ./Cups_Dymo-450
-    container_name: dymo-cups
-    restart: unless-stopped
-    ports:
-      - '0.0.0.0:631:631'
-    devices:
-      - /dev/bus/usb:/dev/bus/usb
-    environment:
-      DBUS_SYSTEM_BUS_ADDRESS: unix:path=/run/dbus/system_bus_socket
-      PRINTER_NAME: ${PRINTER_NAME:-dymo}
-      PRINTER_DESCRIPTION: ${PRINTER_DESCRIPTION:-DYMO LabelWriter 450}
-      PRINTER_MODEL: ${PRINTER_MODEL:-dymo:0/cups/model/lw450.ppd}
-      PRINTER_URI: ${PRINTER_URI:-}
-      DISCOVERY_INTERVAL_SECONDS: ${DISCOVERY_INTERVAL_SECONDS:-10}
-    volumes:
-      - type: bind
-        source: /run/dbus/system_bus_socket
-        target: /run/dbus/system_bus_socket
-        read_only: true
-        bind:
-          create_host_path: false
-      - cups-spool:/var/spool/cups
 
 volumes:
   cups-spool:

@@ -3,19 +3,8 @@ name: security
 
 services:
   frigate:
+    image: ghcr.io/blakeblackshear/frigate:stable # dclint disable-line service-image-require-explicit-tag -- Verify deployed version in #203.
     container_name: frigate
-    # Keep the existing channel until the deployed version is verified in #203.
-    image: ghcr.io/blakeblackshear/frigate:stable # dclint disable-line service-image-require-explicit-tag
-    restart: unless-stopped
-    privileged: true
-    shm_size: "512mb"
-
-    ports:
-      - "0.0.0.0:8971:8971"
-      - "0.0.0.0:5000:5000"
-      - "0.0.0.0:8554:8554"
-      - "0.0.0.0:8555:8555/tcp"
-      - "0.0.0.0:8555:8555/udp"
 
     volumes:
       - type: bind
@@ -29,3 +18,13 @@ services:
         target: /tmp/cache
         tmpfs:
           size: 1000000000
+
+    ports:
+      - '0.0.0.0:5000:5000'
+      - '0.0.0.0:8554:8554'
+      - '0.0.0.0:8555:8555/tcp'
+      - '0.0.0.0:8555:8555/udp'
+      - '0.0.0.0:8971:8971'
+    restart: unless-stopped
+    privileged: true
+    shm_size: '512mb'

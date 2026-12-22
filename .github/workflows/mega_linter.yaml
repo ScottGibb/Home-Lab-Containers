@@ -5,7 +5,7 @@ name: MegaLinter
 
 # Trigger mega-linter at every push. Action will also be visible from
 # Pull Requests to main
-"on":
+'on':
   # Comment this line to trigger action only on pull-requests----------------------------------------------------------------
   # (not recommended if you don't pay for GH Actions)
   push:
@@ -122,8 +122,8 @@ jobs:
           !contains(github.event.head_commit.message, 'skip fix')
         with:
           token: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
-          commit-message: "style: :art: Applied MegaLinter Changes"
-          title: "[MegaLinter] Apply linters automatic fixes"
+          commit-message: 'style: :art: Applied MegaLinter Changes'
+          title: '[MegaLinter] Apply linters automatic fixes'
           labels: bot
           branch: megalinter-fixes-${{ github.head_ref }}
           body: |

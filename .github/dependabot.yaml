@@ -6,39 +6,39 @@
 
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/.github/workflows/"
+  - package-ecosystem: 'github-actions'
+    directory: '/.github/workflows/'
     schedule:
-      interval: "weekly"
+      interval: 'weekly'
     commit-message:
       prefix: chore
       include: scope
-  - package-ecosystem: "docker-compose"
+  - package-ecosystem: 'docker-compose'
     directories:
-      - "HPNas/Misc/"
-      - "HPNas/Storage/"
-      - "PC/"
-      - "PiHome/Apps/"
-      - "PiHome/IOT/"
-      - "PiHome/Networking/"
-      - "PiHome/Security/"
-      - "PrusaPrint/Networking/"
-      - "Utils/"
+      - 'HPNas/Misc/'
+      - 'HPNas/Storage/'
+      - 'PC/'
+      - 'PiHome/Apps/'
+      - 'PiHome/IOT/'
+      - 'PiHome/Networking/'
+      - 'PiHome/Security/'
+      - 'PrusaPrint/Networking/'
+      - 'Utils/'
     exclude-paths:
-      - "HPNas/NAS-Media"
+      - 'HPNas/NAS-Media'
     schedule:
-      interval: "weekly"
+      interval: 'weekly'
     commit-message:
       prefix: chore
       include: scope
-  - package-ecosystem: "gitsubmodule"
-    directory: "/"
+  - package-ecosystem: 'gitsubmodule'
+    directory: '/'
     exclude-paths:
-      - "HPNas/NAS-Media"
+      - 'HPNas/NAS-Media'
     schedule:
-      interval: "weekly"
+      interval: 'weekly'
     ignore:
-      - dependency-name: "HPNas/NAS-Media"
+      - dependency-name: 'HPNas/NAS-Media'
     commit-message:
       prefix: chore
       include: scope
