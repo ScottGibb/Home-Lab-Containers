@@ -56,7 +56,7 @@ services:
     container_name: dymo-cups
     restart: unless-stopped
     ports:
-      - "631:631"
+      - '0.0.0.0:631:631'
     devices:
       - /dev/bus/usb:/dev/bus/usb
     environment:

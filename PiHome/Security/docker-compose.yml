@@ -4,7 +4,8 @@ name: security
 services:
   frigate:
     container_name: frigate
-    image: ghcr.io/blakeblackshear/frigate:stable
+    # Keep the existing channel until the deployed version is verified in #203.
+    image: ghcr.io/blakeblackshear/frigate:stable # dclint disable-line service-image-require-explicit-tag
     restart: unless-stopped
     privileged: true
     shm_size: "512mb"

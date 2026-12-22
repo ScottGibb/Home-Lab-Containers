@@ -12,7 +12,8 @@ services:
   scrutiny:
     image: ghcr.io/analogj/scrutiny:v0.10.0-omnibus
     container_name: scrutiny
-    profiles: [drive-health]
+    profiles:
+      - drive-health
     cap_add:
       - SYS_RAWIO
       # Required for SMART queries on the mapped NVMe controller.
