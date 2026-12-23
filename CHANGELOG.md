@@ -2,7 +2,6 @@
 
 ## [3.0.0](https://github.com/ScottGibb/Home-Lab-Containers/compare/v2.2.0...v3.0.0) (2026-12-23)
 
-
 ### ⚠ BREAKING CHANGES
 
 * replace motioneye with frigate
@@ -45,7 +44,6 @@
 * remove submodule config ([c27e24f](https://github.com/ScottGibb/Home-Lab-Containers/commit/c27e24f83bb8a898c682db4e5310c70f4078e32f))
 * replace motioneye with frigate ([145e444](https://github.com/ScottGibb/Home-Lab-Containers/commit/145e444cd774a83c24f4c4975c2a1bbc09366a4d))
 * **utils:** add OpenSpeedTest ([05cc007](https://github.com/ScottGibb/Home-Lab-Containers/commit/05cc00766862ebc19730234ef37b2acf5e3ba743))
-
 
 ### Bug Fixes
 
